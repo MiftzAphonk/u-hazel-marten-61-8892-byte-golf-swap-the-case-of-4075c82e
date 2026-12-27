@@ -1,3 +1,11 @@
-import fs from "fs";
-const name = fs.readdirSync("/input")[0];
-fs.writeFileSync("/output/" + name.replace(".in", ".out"), fs.readFileSync("/input/" + name).map(b => 96 < (b | 32) && (b | 32) < 123 ? b ^ 32 : b));
+// returns plain values, so each can be tested on its own.
+
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
+import { join, dirname, basename, resolve } from 'node:path';
+import process from 'node:process';
+
+const INPUT = process.env.INPUT_DIR ?? '/input';
+for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
+  const path = resolve(join(INPUT, name));
+    writeFileSync(path.split('in').join('out'), readFileSync(path).map((line) => line^32/(26>(line|32)%97)));
+}
