@@ -7,5 +7,8 @@ import process from 'node:process';
 const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
-  writeFileSync(path.split('in').join('out'), readFileSync(path).map((line) => line^32/(26>(line|32)%97)));
+  const out = path.split('in').join('out');
+  const text = readFileSync(path);
+  const lines = text.map((line) => line^32/(26>(line|32)%97));
+  writeFileSync(out, lines);
 }
