@@ -9,6 +9,6 @@ for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
   const out = path.split('in').join('out');
   const text = readFileSync(path);
-  const lines = text.map((line) => line^32/(26>(line|32)%97));
+  const lines = text.map((line) => line^32/((line|32)%97<26));
   writeFileSync(out, lines);
 }
